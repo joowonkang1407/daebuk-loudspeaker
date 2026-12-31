@@ -27,6 +27,9 @@ def speak(parts,default=F):
 HORN=("highpass=f=210,lowpass=f=5200,equalizer=f=1600:t=q:w=1.0:g=4,equalizer=f=2900:t=q:w=1.4:g=3,"
       "acompressor=threshold=-20dB:ratio=3:attack=8:release=160:makeup=3,"
       "aecho=0.90:0.6:270|480:0.13|0.07,loudnorm=I=-15:TP=-1.2:LRA=7")
+# 뉴스와 날씨는 또렷하게 들리도록 메아리를 줄인다
+CLEAR=('highpass=f=170,lowpass=f=6800,equalizer=f=1700:t=q:w=1.0:g=3,equalizer=f=3000:t=q:w=1.4:g=3,'
+       'acompressor=threshold=-20dB:ratio=3:attack=8:release=160:makeup=3,aecho=0.94:0.6:290:0.07,loudnorm=I=-15:TP=-1.2:LRA=7')
 def save(x,path,horn=True,tail=1.0,af=None):
     """mp3로 저장하고 길이(초)를 돌려준다. horn=True면 확성기 음색과 메아리를 입힌다."""
     os.makedirs(os.path.dirname(path) or '.',exist_ok=True)

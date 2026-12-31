@@ -20,7 +20,7 @@ def date_txt(d): return norm(f'{d.month}월 {d.day}일')+f' {WD[d.weekday()]}요
 # ── 뉴스 ─────────────────────────────────────────────
 FEEDS=[('연합뉴스','https://www.yna.co.kr/rss/news.xml'),('에스비에스','https://news.sbs.co.kr/news/headlineRssFeed.do?plink=RSSREADER'),('경향신문','https://www.khan.co.kr/rss/rssdata/total_news.xml'),('동아일보','https://rss.donga.com/total.xml')]
 SHOW={'에스비에스':'SBS'}
-SKIP=re.compile(r'부고|\[인사|인사\]|포토|화보|운세|로또|칼럼|사설|기고|인터뷰|르포|게시판|오늘의|주요 ?일정|헤드라인|다시보기|\[영상|만평|기자수첩|별세|모친상|부친상|\[알림|이벤트|할인|광고|브리핑\]|\?$|속보치|신간|책마을|날씨|^\S+$')
+SKIP=re.compile(r'부고|\[인사|인사\]|포토|화보|운세|로또|칼럼|사설|기고|인터뷰|르포|게시판|오늘의|주요 ?일정|헤드라인|다시보기|\[영상|만평|기자수첩|별세|모친상|부친상|\[알림|이벤트|할인|광고|브리핑\]|\?$|속보치|신간|책마을|날씨|^\S+$|뭐길래|뭐기에|알고 ?보니|이유는|정체는?$|는데요|왜[ ,”\"]|무슨 일|결국[ …]|충격|경악|깜짝|헐값|추천|꿀팁|시청률|열애|파격')
 HARD=re.compile(r'성폭|성추행|성범죄|강간|음란|성착취|불법촬영|몰카|자살|극단적|살해|살인|시신|토막|마약|학대|흉기|성매매|나체')
 def words(t):
     t=re.sub(r'\[[^\]]*\]|\([^)]*\)','',t); w=re.findall(r'[가-힣A-Za-z0-9]{2,}',t)
@@ -71,6 +71,10 @@ def make_news(T):
 # ── 날씨 ─────────────────────────────────────────────
 NK=[('평양',39.02,125.75),('개성',37.97,126.55),('해주',38.04,125.71),('사리원',38.51,125.76),('원산',39.15,127.44),('함흥',39.92,127.54),('청진',41.80,129.78),('신의주',40.10,124.40),('강계',40.97,126.60),('혜산',41.40,128.18)]
 SK=[('서울',37.57,126.98,'1100000000'),('파주',37.76,126.78,'4148000000'),('철원',38.15,127.31,'5178000000'),('고성',38.38,128.47,'5182000000')]
+def calm(v):
+    """확률이 낮은 비·눈 표시는 흐림으로 바꿔 예보가 과장되지 않게 한다"""
+    if v['c']>=51 and v['pop']<30 and v['mm']<1: v['c']=3
+    return v
 def sky(c):
     if c==0: return '맑'
     if c==1: return '대체로 맑'
@@ -129,6 +133,8 @@ def make_weather(T):
             v['w']=R[n].get(day,{}).get('w',0); R[n][day]=v
         if k: srcs.add('기상청')
         print('  ',n,'기상청' if k else 'Open-Meteo')
+    for n in R:
+        for day in R[n]: calm(R[n][day])
     d=dt.datetime.fromtimestamp(T,KST); late=d.hour>=15; A=(d+dt.timedelta(days=1 if late else 0)); B=A+dt.timedelta(days=1); a,b=A.date().isoformat(),B.date().isoformat()
     na,nb=('내일','모레') if late else ('오늘','내일')
     def st(v,end): return ('구름이 많' if v.get('many') else sky(v['c']))+('겠습니다' if end else '겠고')
@@ -176,7 +182,7 @@ for T in slots:
         if not r: print('  만들지 못함'); continue
         gen=int(time.time())
         if at-gen<12*60: print('  너무 늦어 건너뜀'); continue
-        f=f'{kind[0]}{dt.datetime.fromtimestamp(at,KST):%Y%m%d%H}-{gen%100000}.mp3'; d_=save(r[0],AUD+f)
+        f=f'{kind[0]}{dt.datetime.fromtimestamp(at,KST):%Y%m%d%H}-{gen%100000}.mp3'; d_=save(r[0],AUD+f,af=CLEAR)
         J[kind]=[e for e in J[kind] if e['at']!=at]+[dict(at=at,gen=gen,d=d_,src='audio/live/'+f,lines=r[1])]; made+=1; print('  ',d_,'초')
 for k in('news','weather'): J[k]=sorted([e for e in J[k] if e['at']>NOW-10*3600],key=lambda e:e['at'])
 keep={e['src'].split('/')[-1] for k in('news','weather') for e in J[k]}
