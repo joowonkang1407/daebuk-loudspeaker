@@ -62,11 +62,12 @@ def make_news(T):
     d=dt.datetime.fromtimestamp(T,KST)
     P=[f'보도광장입니다. {date_txt(d)} {hour_txt(d.hour)}, 주요 소식을 전해 드립니다.',.3]
     for i,x in enumerate(it):
-        x['s']=norm(x['t']); P+=[f'{ORD[i]} 소식입니다. {x["s"]}. {x["src"]} 보도입니다.',.35]
+        x['s']=norm(x['t']); P+=[(f'{ORD[i]} 소식입니다. {x["s"]}. {x["src"]} 보도입니다.',F,i),.35]
     P+=['주요 소식을 다시 한번 전해 드리겠습니다.',.3]
-    for x in it: P+=[(x['s']+'.',M),.25]
+    for i,x in enumerate(it): P+=[(x['s']+'.',M,i),.25]
     P+=['지금까지 보도광장이었습니다.']
-    return speak(P),[dict(t=x['t'],s=SHOW.get(x['src'],x['src']),u=x['u']) for x in it]
+    mk={}; w=speak(P,F,mk)
+    return w,[dict(t=x['t'],s=SHOW.get(x['src'],x['src']),u=x['u'],a=mk.get(i,[])) for i,x in enumerate(it)]
 
 # ── 날씨 ─────────────────────────────────────────────
 NK=[('평양',39.02,125.75),('개성',37.97,126.55),('해주',38.04,125.71),('사리원',38.51,125.76),('원산',39.15,127.44),('함흥',39.92,127.54),('청진',41.80,129.78),('신의주',40.10,124.40),('강계',40.97,126.60),('혜산',41.40,128.18)]
@@ -146,12 +147,12 @@ def make_weather(T):
     for n,*_ in NK:
         v=R[n].get(a); 
         if not v: continue
-        P+=[(full(n,v),M),.1]; L.append(dict(p=n,s=st(v,True),lo=round(v['lo']),hi=round(v['hi']),pop=round(v['pop'])))
+        P+=[(full(n,v),M,n),.1]; L.append(dict(p=n,s=st(v,True),lo=round(v['lo']),hi=round(v['hi']),pop=round(v['pop'])))
     P+=[.2,('이어서 휴전선 부근과 서울 날씨입니다.',M),.2]
     for n in('파주','철원','고성','서울'):
         v=R[n].get(a)
         if not v: continue
-        P+=[(full(n,v),M),.1]; L.append(dict(p=n,s=st(v,True),lo=round(v['lo']),hi=round(v['hi']),pop=round(v['pop']),k=v.get('kma',0)))
+        P+=[(full(n,v),M,n),.1]; L.append(dict(p=n,s=st(v,True),lo=round(v['lo']),hi=round(v['hi']),pop=round(v['pop']),k=v.get('kma',0)))
     W=[R[n][a] for n in R if a in R[n]]; tip=[]
     if min(v['lo'] for v in W)<=-12: tip.append('강추위가 예상됩니다. 동상에 걸리지 않도록 옷을 따뜻하게 입으시기 바랍니다.')
     if max(v['hi'] for v in W)>=33: tip.append('무더위가 예상됩니다. 한낮에는 야외 활동을 줄이고 물을 자주 드시기 바랍니다.')
@@ -161,7 +162,9 @@ def make_weather(T):
     v=R['평양'].get(b); w=R['함흥'].get(b)
     if v and w: P+=[.2,(f'{nb} 평양은 {st(v,False)}, 기온은 {deg(v["lo"])}에서 {deg(v["hi"])}, 함흥은 {st(w,False)}, {deg(w["lo"])}에서 {deg(w["hi"])}가 되겠습니다.',M)]
     P+=[.2,'지금까지 날씨 전망대였습니다.']
-    return speak(P,M),dict(day=f'{A.month}월 {A.day}일',list=L,tip=tip,src=sorted(srcs))
+    mk={}; wav=speak(P,M,mk)
+    for x in L: x['a']=mk.get(x['p'],[])
+    return wav,dict(day=f'{A.month}월 {A.day}일',list=L,tip=tip,src=sorted(srcs))
 
 # ── 실행 ─────────────────────────────────────────────
 try: J=json.load(open(LIVE))
@@ -174,7 +177,7 @@ for T in slots:
         at=T+off
         if not 15*60<at-NOW<=4*3600+1800: continue
         have=[e for e in J[kind] if e['at']==at]
-        if have and NOW-max(e['gen'] for e in have)<50*60: continue
+        if have and not os.environ.get('FORCE') and NOW-max(e['gen'] for e in have)<50*60: continue
         print(kind,dt.datetime.fromtimestamp(at,KST).strftime('%m-%d %H:%M'),'만드는 중',flush=True)
         try: r=fn(T)
         except Exception as e:

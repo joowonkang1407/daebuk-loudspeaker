@@ -118,10 +118,10 @@
     } else if (p.kind === 'open' || p.kind === 'open2') {
       if (p.kind === 'open') songItem(byKey('frontier'), 'opening');
       clip('bell'); songItem(byKey('aegukga'), 'anthem'); clip(p.kind); anthem = true;
-    } else if (p.kind === 'close') { clip('close'); songItem(byKey('beautiful'), 'closing'); anthem = true; }
+    } else if (p.kind === 'close') { clip('close', { title: p.name }); songItem(byKey('beautiful'), 'closing'); anthem = true; }
     else if (p.kind === 'word') { const n = Object.keys(C).filter(k => /^word/.test(k)).length, day = Math.round(dayStart(d) / DAY), slot = PLAN.filter(q => q.kind === 'word' && q.i < i).length; clip('chime'); clip('word' + String((day * 3 + slot) % n + 1).padStart(2, '0')); }
-    else { clip('chime'); clip(p.kind); }
-    if (H && !anthem && p.kind !== 'news') clip('hi_' + H);
+    else { clip('chime'); clip(p.kind, { title: p.name }); }
+    if (H && !anthem && p.kind !== 'news') clip('hi_' + H, { title: HOLI[H] + ' 인사' });
 
     // 노래로 채우기
     const nom = nominalOf(d, D), at = p.n0, to = at + p.n, used = new Set();

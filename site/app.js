@@ -2,7 +2,7 @@
 (async () => {
   const $ = i => document.getElementById(i), KST = 9 * 3600e3;
   const el = (t, txt, c) => { const e = document.createElement(t); if (txt != null) e.textContent = txt; if (c) e.className = c; return e; };
-  let D = null, on = false, off = 0, ver = '', cur = null, yt = null, ytReady = false, vid = null, bad = new Set(), lastSeek = 0, songSince = 0, openBlock = null;
+  let D = null, on = false, off = 0, ver = '', cur = null, yt = null, ytReady = false, vid = null, bad = new Set(), lastSeek = 0, songSince = 0, openBlock = null, lead = .25, seeked = false; // lead: 건너뛸 때 걸리는 시간을 스스로 익혀 미리 당긴다
   const now = () => (Date.now() + off) / 1000;
   const hms = (t, s) => new Date(t * 1000 + KST).toISOString().slice(11, s ? 19 : 16);
 
@@ -52,7 +52,7 @@
     A.forEach(a => a.pause());
     if (!ytReady) return;
     const id = pickVideo(it); if (!id) { cover(it.title + '\n이 기기에서는 재생할 수 없는 영상입니다'); return; }
-    vid = id; songSince = Date.now(); lastSeek = Date.now();
+    vid = id; songSince = Date.now(); lastSeek = Date.now() - 6000; seeked = false;
     yt.loadVideoById({ videoId: id, startSeconds: Math.max(0, now() - it.t0) }); yt.setVolume(vol); yt.unMute();
   }
   function stopAll() { A.forEach(a => a.pause()); if (ytReady && vid) { yt.stopVideo(); vid = null; } }
@@ -82,6 +82,13 @@
     else cover(it ? it.k === 'news' ? '보도광장' : label(it) : '대북 확성기 방송');
     if ('mediaSession' in navigator && it) try { navigator.mediaSession.metadata = new MediaMetadata({ title: s[0], artist: s[1] || '대북 확성기 시뮬레이터' }); } catch (e) { }
   }
+  function board(t) { // 지금 읽는 소식이나 지역을 전광판에 띄운다
+    if (!on || !cur || cur.k !== 'news' && cur.k !== 'weather') return;
+    const l = cur.k === 'news' ? cur.lines : cur.lines.list, p = t - cur.t0; let b = null, at = 0;
+    for (const x of l) for (const a of x.a || []) if (a <= p && a >= at) { at = a; b = x; }
+    cover(!b ? label(cur) : cur.k === 'news' ? b.t : b.p + '  ' + deg(b.lo) + ' / ' + deg(b.hi) + '\n' + b.s);
+  }
+  const deg = n => (n < 0 ? '−' : '') + Math.abs(n) + '°';
   function drawQueue(x) {
     const q = []; let b = x.b, t = now();
     q.push(...b.items.filter(i => i.t0 > t)); const w = Engine.where(b.t1 + 1); if (q.length < 8) q.push(...Engine.block(w.d, w.i, D).items);
@@ -104,8 +111,7 @@
     $('newsNote').textContent = n ? (n.at <= t ? `${hms(n.at)}에 전한 소식입니다.` : `${hms(n.at)}에 전할 소식입니다.`) + ' 제목을 누르면 기사 원문이 열립니다.' : '첫 뉴스를 준비하고 있습니다. 세 시간 간격으로 하루 여덟 번 방송합니다.';
     $('news').replaceChildren(...(n ? n.lines : []).map(x => { const l = el('li'), a = el('a', x.t); if (/^https?:/.test(x.u)) { a.href = x.u; a.target = '_blank'; a.rel = 'noopener'; } l.append(a, el('small', x.s)); return l; }));
     $('wxNote').textContent = w ? `${w.lines.day} 아침 기온과 낮 기온입니다. 자료: ${w.lines.src.join(', ')}` : '첫 예보를 준비하고 있습니다.';
-    const g = n => (n < 0 ? '−' : '') + Math.abs(n) + '°';
-    $('wx').replaceChildren(...(w ? w.lines.list : []).map(x => { const l = el('li'); l.append(el('b', x.p), el('em', g(x.lo) + ' / ' + g(x.hi)), el('span', x.s), el('span', '비·눈 확률 ' + x.pop + '%')); return l; }));
+    $('wx').replaceChildren(...(w ? w.lines.list : []).map(x => { const l = el('li'); l.append(el('b', x.p), el('em', deg(x.lo) + ' / ' + deg(x.hi)), el('span', x.s), el('span', '비·눈 확률 ' + x.pop + '%')); return l; }));
   }
   function drawAll() { if (!D || !D.live) return; drawPlan(); drawInfo(); }
   function drawSky() { // 한국 시각의 하늘
@@ -140,7 +146,7 @@
     const s = t | 0; if (s !== lastSec) {
       lastSec = s; $('clock').textContent = hms(t, 1); $('date').textContent = `한국 시각 ${+Engine.dayStr(t).slice(5, 7)}월 ${+Engine.dayStr(t).slice(8)}일`;
       $('prog').textContent = x.b.name; const hr = +hms(t).slice(0, 2); $('mode').textContent = hr >= 6 && hr < 22 ? '확성기 가동 시간' : '라디오 심야 방송';
-      $('line').style.width = it ? Math.min(100, (t - it.t0) / (it.t1 - it.t0) * 100) + '%' : '0'; if (s % 60 === 0) drawSky(); showDiff(t);
+      $('line').style.width = it ? Math.min(100, (t - it.t0) / (it.t1 - it.t0) * 100) + '%' : '0'; if (s % 60 === 0) drawSky(); showDiff(t); board(t);
     }
     document.body.classList.toggle('loud', on && !!it);
   }
@@ -153,7 +159,7 @@
     if (cur.type === 'clip') { const a = A[ai]; if (!a.paused && a.readyState > 2 && Math.abs(a.currentTime - p) > .35 && Date.now() - lastSeek > 2500 && p < a.duration) { lastSeek = Date.now(); a.currentTime = p; } return; }
     if (!ytReady || !vid) return;
     const st = yt.getPlayerState();
-    if (st === 1) { const d = yt.getCurrentTime() - p; if (Math.abs(d) > .7 && Date.now() - lastSeek > 4000 && p < yt.getDuration() - 1) { lastSeek = Date.now(); yt.seekTo(p + .2, true); } }
+    if (st === 1) { const d = yt.getCurrentTime() - p; if (Math.abs(d) > .35 && Date.now() - lastSeek > (Math.abs(d) > 1.5 ? 3000 : 9000) && p < yt.getDuration() - 2) { if (seeked && Math.abs(d) < 2) lead = Math.min(1.2, Math.max(0, lead - d)); seeked = true; lastSeek = Date.now(); yt.seekTo(p + lead, true); } }
     else if (st === 2 && Date.now() - songSince > 1500) yt.playVideo();
     else if (st !== 3 && st !== 0 && Date.now() - songSince > 6000) hint('노래가 시작되지 않으면 영상 화면을 한 번 눌러 주세요. 누른 뒤에는 방송 시각에 저절로 맞춰집니다.');
   }

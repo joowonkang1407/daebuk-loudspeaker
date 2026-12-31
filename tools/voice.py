@@ -21,12 +21,16 @@ def say(text,sid=F,speed=0.92,steps=10):
     a=tts().generate(text,g); x=np.array(a.samples,np.float32)
     nz=np.where(np.abs(x)>0.01)[0]
     return x[max(0,nz[0]-1500):nz[-1]+3500] if len(nz) else x
-def speak(parts,default=F):
-    """parts: 문자열, (문자열, 목소리), 또는 쉬는 시간(초)"""
-    out=[]
+def speak(parts,default=F,marks=None):
+    """parts: 문자열, (문자열, 목소리[, 표시]), 또는 쉬는 시간(초). marks 사전에는 표시별 시작 시각(초)이 담긴다"""
+    out=[]; n=0
     for p in parts:
-        if isinstance(p,(int,float)): out.append(np.zeros(int(44100*p),np.float32)); continue
-        t,s=(p if isinstance(p,tuple) else (p,default)); out+= [say(t,s),np.zeros(int(44100*.45),np.float32)]
+        if isinstance(p,(int,float)): x=np.zeros(int(44100*p),np.float32)
+        else:
+            t,s,m=(p if isinstance(p,tuple) and len(p)==3 else (*p,None) if isinstance(p,tuple) else (p,default,None))
+            if m is not None and marks is not None: marks.setdefault(m,[]).append(round(n/44100+.1,1))
+            x=np.concatenate([say(t,s),np.zeros(int(44100*.45),np.float32)])
+        out.append(x); n+=len(x)
     return np.concatenate(out)
 HORN=("highpass=f=210,lowpass=f=5200,equalizer=f=1600:t=q:w=1.0:g=4,equalizer=f=2900:t=q:w=1.4:g=3,"
       "acompressor=threshold=-20dB:ratio=3:attack=8:release=160:makeup=3,"
