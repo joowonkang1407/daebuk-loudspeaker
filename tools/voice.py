@@ -1,5 +1,9 @@
 """한국어 아나운서 음성 합성(Supertonic 3, sherpa-onnx)과 확성기 음향 처리."""
-import os,re,subprocess,tempfile,numpy as np,soundfile as sf
+import os,re,shutil,subprocess,tempfile,numpy as np,soundfile as sf
+def _ff():
+    if shutil.which('ffmpeg'): return 'ffmpeg'
+    import imageio_ffmpeg; return imageio_ffmpeg.get_ffmpeg_exe()
+FF=_ff()
 D=os.environ.get('TTS_DIR','/home/claude/tts/st3')
 F,M=2,7   # 여자·남자 아나운서
 _t=None
@@ -37,11 +41,9 @@ def save(x,path,horn=True,tail=1.0,af=None):
     with tempfile.NamedTemporaryFile(suffix='.wav') as f:
         sf.write(f.name,x,44100)
         fl=af or (HORN if horn else 'loudnorm=I=-15:TP=-1.2:LRA=9')
-        subprocess.run(['ffmpeg','-v','error','-y','-i',f.name,'-af',fl,'-ar','32000','-ac','1','-b:a','64k',path],check=True)
+        subprocess.run([FF,'-v','error','-y','-i',f.name,'-af',fl,'-ar','32000','-ac','1','-b:a','64k',path],check=True)
     return dur(path)
-def dur(path):
-    r=subprocess.run(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',path],capture_output=True,text=True,check=True)
-    return round(float(r.stdout),2)
+def dur(path): return round(float(sf.info(path).duration),2)
 
 # ── 숫자·기호·한자 약어를 소리 나는 대로 바꾸기
 DG='영일이삼사오육칠팔구'

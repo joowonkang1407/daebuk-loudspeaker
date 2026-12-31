@@ -24,9 +24,8 @@ jobs:
           curl -fsSL -o m.tar.bz2 https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models/$MODEL.tar.bz2
           echo "82fa96f91c4ef8abaae3a14a3f4153facf88bed821d1f7331cec2700f432c427  m.tar.bz2" | sha256sum -c
           mkdir -p st3 && tar xjf m.tar.bz2 -C st3 --strip-components 1 && rm m.tar.bz2
-      - run: |
-          pip install -q sherpa-onnx==2.0.4 soundfile numpy
-          which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - timeout-minutes: 4
+        run: pip install -q --retries 5 --timeout 30 sherpa-onnx==2.0.4 soundfile numpy imageio-ffmpeg
       # 방송 파일은 기록이 쌓이지 않도록 gh-pages 브랜치에 한 번분만 보관한다
       - run: git clone -q --depth 1 -b gh-pages "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" pub || mkdir -p pub
       - run: |
