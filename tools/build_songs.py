@@ -27,6 +27,24 @@ dal='LgSHJXVOnfA eQn2739rdqY',geune='qUboq298HGE mMGW8fj5lsw',gunbam='P79BCJ6YUu
 samil='BWVrdnqeZJs TlEW2Ra_r_k',daehani='p4nY65XpDDY 5pJdsSY-fEc',eorini='kLEFTfgMomc PRiZ__14s8c',bimok='wE4wpdOSIgk ew0G09K1Ix4',gwangbok='6s9uFSyIkB0 UKrWCyLuQRk',gaecheon='o5nSPuvdPrk LNnzI7kZCGg',hangeul='vPoLF8uxjc8 lbDSKXogbXI',
 merry='w14rSMl35ro 670vjwvmcts',xmasnikka='JkRKxxLiDNI',musthave='qWqKrwpw2kY _RFdjrKyGqY',chukbok='bvFrznbrJzU PKhM2Ma2Pic',silent='zvZ3jmFlQvg',
 frontier='xazWsDsYkf4 UOp7yuJIkDQ',aegukga='RYdiUbuerbE sQV9CfkDeHI').items()}
+# 실제 브라우저에서 외부 재생이 막힌 것으로 확인된 영상 (자동 생성 음원)
+BLOCK=set('''cynDpn8iQjk LCbv476BgaQ 5DScL0Atx0I h-zJCGUbZoc ekWoC_MgMtM 99gaqvCDWIg kOBoQe-aJuc TTZvrQbRQtU he2C4lx63M0 fidWxvVosZM -Jsxfh_a-wY jYNqF3pa1Jw CDAGPkyEgiI _HsRbUaVw5c cq5SsjeoWXA fgvphH7z1qw
+l3ikD_C1Khg vUOXl5bgK7I llY4UtFtrgM VU3MlmwqpDc fMmgz5RS0RE ZDoH5dQ58ps k86b7E8ZVZ0 w4XQji28p6M DDPKCyvDljA x5EC1TVrr3g wGT15EJKlnY K4gAZmebYzI AqwyuF0Rp8k aROtaEiIQHY h0b4nw7NDhA EAUBvMLTtco -kpve_FSzc4
+gE4NnpDqr88 BXC3iiK1r9c l_2pu6P7MB4 QrqYvbdAYcE IJRo4GJqTfE cG1RKge8Sg8 We9VjWLckpc 5EN4dZUAlhk tYp6k1BwEQ8 WAxmKU8o4hA -vRiU9DQP84 NNdaF4snjUM Td6Au02Pt5o D9HqIwLfPzo 9P9OuEBFzn4 MNDrn2beY0Q w14rSMl35ro qWqKrwpw2kY UOp7yuJIkDQ'''.split())
+PICK['olle']=['HLziUdLfxHc','LIs6iSm9-Xo']; PICK['gohyangyeok']=['IcoRhvm1xbM','Qm5Lw2I3pI0']; PICK['meonameon']=['TkrHOCRFnp0','U-i94B6JA2Y']; PICK['bonnae']=['KHqjqDZfEAE','N1IGwjciWyU']; PICK['gohyangbom']=['x3_953Ky74U','n-bbKl2LsPk']
+PICK.update(miro=['edgeLYKd9gA','BVWzd661qu0'],bumo=['ghl7iQyBmX8','gceayCOHkfU'],xmasnikka=['JkRKxxLiDNI','7rl5ivVxgCs'],bingsu=['SWcZJ7_wn3U','atgg7HI_x_M'],badawangja=['2rqAdWXmerc','ehrbOi8b4c4'],maeum=['Ry2Grm4p70o','oI7kHcH92qg'],arirang=['hKFxLkcqEpI','ngXHTQVKEic'])
+import re
+def spare(k,have):
+    """예비 영상 하나를 후보에서 고른다"""
+    d0=have[0][1] if have else None; r=[]
+    for e in c[k]:
+        if e['id'] in BLOCK or e['id'] in [h[0] for h in have] or e['ok']!=[200,'OK'] or 'Topic' in (e['ch'] or ''): continue
+        if re.search(r'커버|[Cc]over|노래방|직캠|반주|Karaoke|MR|재해석|합동|메들리|모음|연속|배우기|뉴스',e['t'] or ''): continue
+        if not 60<=e['d']<=420 or d0 and abs(e['d']-d0)>45: continue
+        t=next(x[1] for x in S if x[0]==k); core=re.sub(r'[^가-힣A-Za-z0-9]','',t)[:4]
+        if core not in re.sub(r'[^가-힣A-Za-z0-9]','',e['t'] or ''): continue
+        r.append((e['v'] or 0,e['id']))
+    return max(r)[1] if r else None
 # 후보 검색에서 함께 나온 다른 곡·다른 무대
 EXTRA=[("miryang","밀양아리랑","국악","folk chuseok seollal dano","arirang","igwkrY24068"),
 ("jindo","진도아리랑","국악","folk chuseok seollal daeboreum","arirang","60HYk8hNZk4"),
@@ -52,12 +70,17 @@ def find(k,i):
     for e in c[k]+[e for r in c.values() for e in r]:
         if e['id']==i: assert e['ok']==[200,'OK'],(k,i,e['ok']); return e
     raise SystemExit(f'{k} {i} 없음')
-out=[]
+out=[]; new=[]
 rows=[(k,t,a,g,k,PICK[k]) for k,t,a,g,q in S]+[(k,t,a,g,src,[i]) for k,t,a,g,src,i in EXTRA]
 for k,t,a,g,src,ids in rows:
     if k in FIX: t,a=FIX[k]
-    es=[find(src,i) for i in ids]
+    ids=[i for i in ids if i not in BLOCK]; es=[find(src,i) for i in ids]
+    if len(es)<2 and k==src:
+        x=spare(k,[[e['id'],e['d']] for e in es])
+        if x: es.append(find(k,x)); new.append((k,x,es[-1]['ch'],es[-1]['t'][:40],[int(e['d']) for e in es]))
+    assert es,k
     out.append(dict(k=k,t=t,a=a,g=(g+' '+ADD.get(k,'')).split(),v=[[e['id'],int(e['d'])] for e in es],ch=es[0]['ch']))
 json.dump(out,open('site/data/songs.json','w'),ensure_ascii=False,separators=(',',':'))
 from collections import Counter
 print(len(out),Counter(x for s in out for x in s['g']))
+for n in new: print('예비',*n)
