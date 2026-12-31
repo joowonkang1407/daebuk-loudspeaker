@@ -1,0 +1,14 @@
+name: 노래 영상 찾기
+on: workflow_dispatch
+permissions: { contents: write }
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q yt-dlp
+      - run: python tools/find_videos.py
+      - run: bash tools/probe_feeds.sh > tools/feeds_probe.txt 2>&1 || true
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A; git commit -qm "노래 영상 후보와 주소 점검 결과" || exit 0; git pull --rebase -q; git push
