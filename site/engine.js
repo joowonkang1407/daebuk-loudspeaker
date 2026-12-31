@@ -132,16 +132,17 @@
     while (end - t > 780 && j < to) { const x = nom[j++]; if (!used.has(base(x.s.k))) play(x.s, x.g); }
     // 남은 시간에 꼭 맞는 1~4곡 고르기. 앞뒤 구간과 겹치지 않도록 구간 번호로 곡을 셋으로 나눠 쓴다
     const w = weights(d, D.songs, p.lean), pr = holiday(d) || season(d), near = new Set(nom.slice(Math.max(0, at - 14), to + 9).map(x => base(x.s.k)));
-    if (p.n) for (const s of shuffle(D.songs, rng(d + 'm' + i))) { if (end - t <= 780) break; const g = Object.keys(w).find(q => s.g.includes(q)); if (g && !used.has(base(s.k)) && !near.has(base(s.k)) && hash(d + base(s.k)) % 2 === i % 2 && C['s_' + s.k]) play(s, g); }
+    if (p.n) for (const s of shuffle(D.songs, rng(d + 'm' + i))) { if (end - t <= 780) break; const g = Object.keys(w).find(q => s.g.includes(q)); if (g && !used.has(base(s.k)) && !near.has(base(s.k)) && hash(d + base(s.k)) % 3 === i % 3 && C['s_' + s.k]) play(s, g); }
     const left = () => end - t - attached;
     if (left() > 60 && !/open|close/.test(p.kind)) {
       for (const x of nom.slice(j, to)) near.delete(base(x.s.k));
+      const none = new Set(), close = new Set(nom.slice(Math.max(0, at - 7), to + 4).map(x => base(x.s.k))); for (const x of nom.slice(j, to)) close.delete(base(x.s.k));
       const L = left(), seen = new Set(), pool = [];
-      const addAll = strict => { for (const s of shuffle(D.songs, rng(d + 'f' + i))) { const k = base(s.k), g = s.g.includes(pr) ? pr : Object.keys(w).find(q => s.g.includes(q)); if (!g || seen.has(k) || used.has(k) || !C['s_' + s.k]) continue; if (strict && near.has(k) || strict > 1 && hash(d + k) % strict !== i % strict) continue; seen.add(k); pool.push({ s, g, n: need(s), w: w[g] }); } };
+      const addAll = strict => { for (const s of shuffle(D.songs, rng(d + 'f' + i))) { const k = base(s.k), g = s.g.includes(pr) ? pr : Object.keys(w).find(q => s.g.includes(q)); if (!g || seen.has(k) || used.has(k) || !C['s_' + s.k]) continue; if ((strict === 2 ? close : strict ? near : none).has(k) || strict > 1 && hash(d + k) % 3 !== i % 3) continue; seen.add(k); pool.push({ s, g, n: need(s), w: w[g] }); } };
       let best = null;
       const test = a => { let sum = 0, m = 0, q = 0; for (const x of a) { sum += x.n; if (x.g === pr) m++; q += x.w; } const over = L - sum; if (over < 0) return; const c = Math.max(0, over - 5) * 1.6 - m / a.length * 16 - q / a.length * 6; if (!best || c < best.c) best = { c, over, a: a.slice() }; };
       const search = () => { const m = pool.length, P = pool; for (let a = 0; a < m; a++) { test([P[a]]); for (let b = a + 1; b < m; b++) { const x = P[a].n + P[b].n; if (x > L) continue; test([P[a], P[b]]); if (L > 480) for (let c = b + 1; c < m; c++) { const y = x + P[c].n; if (y > L) continue; test([P[a], P[b], P[c]]); if (L > 620) for (let e = c + 1; e < m; e++) if (y + P[e].n <= L) test([P[a], P[b], P[c], P[e]]); } } } };
-      for (const lv of [3, 2, 1, 0]) { if (best && best.over <= [0, 11, 18, 40][3 - lv]) break; addAll(lv); if (pool.length > 40) pool.length = 40; search(); }
+      for (const lv of [3, 2, 1, 0]) { if (best && best.over <= [0, 14, 34, 90][3 - lv]) break; addAll(lv); if (pool.length > 40) pool.length = 40; search(); }
       if (best) for (const x of best.a) play(x.s, x.g);
     }
     if (attached) clip('attached', { attached: true });
