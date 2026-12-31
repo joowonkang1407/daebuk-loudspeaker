@@ -167,8 +167,9 @@
   $('vol').value = vol; $('vol').oninput = e => { vol = +e.target.value; applyVol(); try { localStorage.setItem('dh-vol', vol); } catch (e) { } };
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { wake(); poll(); if (on) { cur = null; tick(); } } });
 
-  try { await Promise.all([poll(true), sync()]); } catch (e) { cover('방송 자료를 받지 못했습니다\n인터넷 연결을 확인하고 새로 고침해 주세요'); return; }
+  try { await poll(true); } catch (e) { cover('방송 자료를 받지 못했습니다\n인터넷 연결을 확인하고 새로 고침해 주세요'); return; }
   drawSky(); drawAll(); tick();
+  sync().then(() => { if (off) { cur = null; tick(); } });
   setInterval(tick, 200); setInterval(poll, 60000); setInterval(sync, 30 * 60000);
   window.__radio = { now, get D() { return D; }, get cur() { return cur; }, get yt() { return yt; }, get off() { return off; }, bad };
 })();
