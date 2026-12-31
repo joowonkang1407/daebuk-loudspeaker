@@ -59,7 +59,7 @@
 
   window.onYouTubeIframeAPIReady = () => {
     yt = new YT.Player('yt', {
-      width: '100%', height: '100%', videoId: '', playerVars: { playsinline: 1, controls: 0, disablekb: 1, rel: 0, fs: 0, iv_load_policy: 3, origin: location.origin },
+      width: '100%', height: '100%', videoId: '', playerVars: { playsinline: 1, controls: 0, disablekb: 1, rel: 0, fs: 0, iv_load_policy: 3, hl: 'ko', cc_load_policy: 0, origin: location.origin },
       events: {
         onReady() { ytReady = true; yt.setVolume(vol); const f = yt.getIframe(); f.title = '노래 영상'; f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture'); if (on) { cur = null; tick(); } },
         onStateChange(e) { if (e.data === 1) { hint(''); if (!on || !cur || cur.type !== 'song') yt.pauseVideo(); } },
@@ -76,7 +76,7 @@
   function face(it) {
     const s = !it ? ['잠시 뒤 이어집니다', ''] : it.type === 'song' ? [it.title, it.artist] : it.attached ? ['대한민국은 세계 10위권의 경제 대국입니다', '노래 뒤에 나오는 방송'] :
       it.k === 'news' ? ['보도광장', it.again ? hms(it.gen) + '에 만든 뉴스를 다시 전합니다' : hms(it.gen) + ' 기준 주요 소식'] : it.k === 'weather' ? ['날씨 전망대', it.lines.day + ' 예보'] : /^s_/.test(it.k) ? [label(it), '곡 소개'] : [it.title, ''];
-    $('title').textContent = s[0]; $('sub').textContent = s[1] + (it && it.type === 'song' && Engine.HOLI[it.tag] ? ' · ' + Engine.HOLI[it.tag] + ' 노래' : it && it.type === 'song' && Engine.SEASON[it.tag] ? ' · ' + Engine.SEASON[it.tag] + ' 노래' : it && it.tag === 'pyongyang' ? ' · 2018 평양공연에서 부른 노래' : it && it.tag === 'real' ? ' · 실제 확성기에서 나온 노래' : '');
+    $('title').textContent = s[0]; $('sub').textContent = s[1] + (it && it.type === 'song' && Engine.HOLI[it.tag] ? ' · ' + Engine.HOLI[it.tag] + '에 어울리는 노래' : it && it.type === 'song' && Engine.SEASON[it.tag] ? ' · ' + Engine.SEASON[it.tag] + ' 노래' : it && it.tag === 'pyongyang' ? ' · 2018 평양공연에서 부른 노래' : it && it.tag === 'real' ? ' · 실제 확성기에서 나온 노래' : '');
     if (!on) cover('지금 ' + (it ? label(it) : '방송 준비') + '\n확성기를 켜면 바로 이어서 들립니다');
     else if (it && it.type === 'song') cover(null);
     else cover(it ? it.k === 'news' ? '보도광장' : label(it) : '대북 확성기 방송');
@@ -90,7 +90,7 @@
   function drawPlan() {
     const t = now(), d = Engine.dayStr(t), w = Engine.where(t), h = Engine.holiday(d);
     $('dayTitle').textContent = `${+d.slice(5, 7)}월 ${+d.slice(8)}일 편성표`;
-    $('dayNote').textContent = h ? `${Engine.HOLI[h]}이라서 ${Engine.HOLI[h]} 노래를 먼저 틉니다.` : `${Engine.SEASON[Engine.season(d)]} 노래를 가장 많이 틉니다.`;
+    $('dayNote').textContent = h ? `오늘은 ${Engine.HOLI[h]}${/날$|절$|설날|삼일절/.test(Engine.HOLI[h]) ? '이라' : '라'} 그에 맞는 노래를 먼저 틉니다.` : `${Engine.SEASON[Engine.season(d)]} 노래를 가장 많이 틉니다.`;
     $('plan').replaceChildren(...Engine.PLAN.map(p => {
       const li = el('li', null, p.i === w.i ? 'live' : p.i < w.i ? 'past' : ''), b = el('button'); b.append(el('time', p.hm), el('span', p.name)); b.setAttribute('aria-expanded', openBlock === p.i); li.append(b);
       if (openBlock === p.i) { const u = el('ul'); const its = Engine.block(d, p.i, D).items; if ((p.kind === 'news' || p.kind === 'weather') && !its.some(i => i.k === p.kind)) u.append(el('li', '이 시간의 ' + p.name + ' 음성은 방송 직전에 준비되며, 그에 맞춰 뒤에 나올 노래가 달라질 수 있습니다.')); its.filter(i => !/^(s_|chime|sibo|id\d)/.test(i.k)).forEach(i => u.append(el('li', hms(i.t0) + '  ' + label(i) + (i.artist ? ' (' + i.artist + ')' : '')))); li.append(u); }
@@ -103,9 +103,9 @@
     const n = last('news'), w = last('weather');
     $('newsNote').textContent = n ? (n.at <= t ? `${hms(n.at)}에 전한 소식입니다.` : `${hms(n.at)}에 전할 소식입니다.`) + ' 제목을 누르면 기사 원문이 열립니다.' : '첫 뉴스를 준비하고 있습니다. 세 시간 간격으로 하루 여덟 번 방송합니다.';
     $('news').replaceChildren(...(n ? n.lines : []).map(x => { const l = el('li'), a = el('a', x.t); if (/^https?:/.test(x.u)) { a.href = x.u; a.target = '_blank'; a.rel = 'noopener'; } l.append(a, el('small', x.s)); return l; }));
-    $('wxNote').textContent = w ? `${w.lines.day} 예보, 자료 ${w.lines.src.join(', ')}` : '첫 예보를 준비하고 있습니다.';
-    const g = n => n < 0 ? '영하 ' + -n + '도' : n + '도';
-    $('wx').replaceChildren(...(w ? w.lines.list : []).map(x => { const l = el('li'); l.append(el('b', x.p), el('em', g(x.lo) + ' ~ ' + g(x.hi)), el('span', x.s), el('span', '비·눈 확률 ' + x.pop + '%')); return l; }));
+    $('wxNote').textContent = w ? `${w.lines.day} 아침 기온과 낮 기온입니다. 자료: ${w.lines.src.join(', ')}` : '첫 예보를 준비하고 있습니다.';
+    const g = n => (n < 0 ? '−' : '') + Math.abs(n) + '°';
+    $('wx').replaceChildren(...(w ? w.lines.list : []).map(x => { const l = el('li'); l.append(el('b', x.p), el('em', g(x.lo) + ' / ' + g(x.hi)), el('span', x.s), el('span', '비·눈 확률 ' + x.pop + '%')); return l; }));
   }
   function drawAll() { if (!D || !D.live) return; drawPlan(); drawInfo(); }
   function drawSky() { // 한국 시각의 하늘
@@ -118,7 +118,7 @@
   { // 붙박이 그림
     let s = ''; for (let i = 0; i < 70; i++) s += `<circle cx="${(i * 197.3) % 1200}" cy="${(i * 71.7) % 190}" r="${.6 + (i % 4) * .35}" opacity="${.35 + (i % 5) * .13}"/>`; $('stars').innerHTML = s;
     let f = ''; for (let x = 0; x <= 1200; x += 48) f += `<path d="M${x} 352V322l7-7"/>`; for (const y of [324, 333, 342]) f += `<path d="M0 ${y}H1200"/>`; for (let x = 0; x < 1200; x += 13) f += `<circle cx="${x}" cy="315" r="6"/>`; $('fence').innerHTML = f;
-    const n = matchMedia('(min-width:860px)').matches ? 30 : 18; for (let i = 0; i < n; i++) { const e = el('i'); e.style.setProperty('--n', (i * 7) % 18); $('horns').append(e); }
+    const n = matchMedia('(min-width:860px)').matches ? 24 : 18; for (let i = 0; i < n; i++) { const e = el('i'); e.style.setProperty('--n', (i * 7) % 18); $('horns').append(e); }
     for (const [t, u] of [['하루 중 확성기를 켜 두는 시간은 2024년 7월 전면 가동 때와 같은 아침 6시부터 밤 10시까지입니다. 그 밖의 시간은 라디오 심야 방송으로 봅니다.', 'https://hankyung.com/article/202407229661Y'], ['보도광장, 날씨 전망대, 음악여행 같은 이름과 시간대는 2024년 1월 편성표를 따랐습니다. 실제 라디오가 쉬던 낮 1시부터 5시 사이는 노래와 뉴스로 채웠습니다.', 'https://namu.wiki/w/%EC%9E%90%EC%9C%A0%EC%9D%98%20%EC%86%8C%EB%A6%AC'], ['개시 음악, 종소리, 애국가 4절, 인사말로 이어지는 개시 순서와 옛 개시 음악 ‘프론티어’, 옛 종료 음악 ‘아름다운 나라’를 넣었습니다.', 'https://namu.wiki/w/%EC%9E%90%EC%9C%A0%EC%9D%98%20%EC%86%8C%EB%A6%AC'], ['2024년 6월 재개 첫날 나온 봄날, 다이너마이트, 버터와 ‘서울말과 평양말’ 코너를 넣었습니다.', 'https://www.imaeil.com/page/view/2024061006552366966'], ['평양공연 노래는 2018년 4월 1일 동평양대극장 공연 곡목에서 골랐습니다.', 'https://m.seoul.co.kr/news/2018/04/01/20180401500112'], ['실제 대북 확성기 방송은 2025년 6월 11일에 중지되었고 8월에 확성기 철거가 시작되었습니다.', 'https://m.seoul.co.kr/news/2025/08/04/20250804500190']]) { const l = el('li', t + ' '), a = el('a', '근거 보기'); a.href = u; a.target = '_blank'; a.rel = 'noopener'; l.append(a); $('facts').append(l); }
   }
 
@@ -140,9 +140,13 @@
     const s = t | 0; if (s !== lastSec) {
       lastSec = s; $('clock').textContent = hms(t, 1); $('date').textContent = `한국 시각 ${+Engine.dayStr(t).slice(5, 7)}월 ${+Engine.dayStr(t).slice(8)}일`;
       $('prog').textContent = x.b.name; const hr = +hms(t).slice(0, 2); $('mode').textContent = hr >= 6 && hr < 22 ? '확성기 가동 시간' : '라디오 심야 방송';
-      $('line').style.width = it ? Math.min(100, (t - it.t0) / (it.t1 - it.t0) * 100) + '%' : '0'; if (s % 60 === 0) drawSky();
+      $('line').style.width = it ? Math.min(100, (t - it.t0) / (it.t1 - it.t0) * 100) + '%' : '0'; if (s % 60 === 0) drawSky(); showDiff(t);
     }
     document.body.classList.toggle('loud', on && !!it);
+  }
+  function showDiff(t) { // 방송 시각과 이 기기에서 나는 소리의 차이
+    let d = null; if (on && cur) { if (cur.type === 'clip') { if (!A[ai].paused) d = A[ai].currentTime - (t - cur.t0); } else if (ytReady && vid && yt.getPlayerState() === 1) d = yt.getCurrentTime() - (t - cur.t0); }
+    $('diff').textContent = d == null ? '' : '방송 시각과의 차이 ' + Math.abs(d).toFixed(1) + '초';
   }
   function keep(t) { // 늦거나 앞서면 방송 시각으로 당긴다
     const p = t - cur.t0;
@@ -159,6 +163,7 @@
     if (on) { A.forEach(a => { if (!a.src) { a.src = SILENT; a.play().catch(() => { }); } }); applyVol(); cur = null; tick(); wake(); }
     else { stopAll(); if (lock) { lock.release().catch(() => { }); lock = null; } face(cur); }
   };
+  $('past').onclick = () => { const a = document.querySelector('.day').classList.toggle('all'); $('past').textContent = a ? '지난 방송 접기' : '지난 방송 보기'; $('past').setAttribute('aria-expanded', a); };
   $('vol').value = vol; $('vol').oninput = e => { vol = +e.target.value; applyVol(); try { localStorage.setItem('dh-vol', vol); } catch (e) { } };
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { wake(); poll(); if (on) { cur = null; tick(); } } });
 

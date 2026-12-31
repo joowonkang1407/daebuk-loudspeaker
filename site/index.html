@@ -47,13 +47,16 @@
     <div class="line" aria-hidden="true"><i id="line"></i></div>
     <p class="hint" id="hint" hidden></p>
     <div class="vol"><label for="vol">소리 크기</label><input id="vol" type="range" min="0" max="100" value="80"></div>
+    <p class="note diff" id="diff"></p>
   </section>
 
+  <div class="left">
   <section class="next"><h3>이어서 나올 방송</h3><ol id="queue"></ol></section>
 
-  <section class="day"><h3 id="dayTitle">오늘 편성표</h3><p class="note" id="dayNote"></p><ol id="plan"></ol></section>
-
   <section class="news"><h3 id="newsTitle">보도광장</h3><p class="note" id="newsNote"></p><ul id="news"></ul></section>
+  </div>
+
+  <section class="day"><h3 id="dayTitle">오늘 편성표</h3><p class="note" id="dayNote"></p><button id="past" class="more" aria-expanded="false">지난 방송 보기</button><ol id="plan"></ol></section>
 
   <section class="wx"><h3 id="wxTitle">날씨 전망대</h3><p class="note" id="wxNote"></p><ul id="wx"></ul></section>
 
