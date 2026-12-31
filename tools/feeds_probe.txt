@@ -1,0 +1,390 @@
+=== https://news.google.com/rss?hl=ko&gl=KR&ceid=KR:ko
+
+[200]
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?><rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/"><channel><generator>NFE/5.0</generator><title>주요 뉴스 - Google 뉴스</title><link>https://news.google.com/?hl=ko&amp;gl=KR&amp;ceid=KR:ko</link><language>ko</language><webMaster>news-webmaster@google.com</webMaster><copyright>Copyright © 2026 Google. All rights reserved. This XML feed is made available solely for the purpose of rendering Google News results within a personal feed reader for personal, non-commercial use. Any other use of the feed is expressly prohibited. By accessing this feed or using these results in any manner whatsoever, you agree to be bound by the foregoing restrictions.</copyright><lastBuildDate>Thu, 31 Dec 2026 08:40:28 GMT</lastBuildDate><image><title>Google 뉴스</title><url>https://lh3.googleusercontent.com/-DR60l-K8vnyi99NZovm9HlXyZwQ85GMDxiwJWzoasZYCUrPuUM_P_4Rb7ei03j-0nRs0c4F=w256</url><link>https://news.google.com/</link><height>256</height><width>256</width></image><description>Google 뉴스</description><item><title>한파 속 10시간 만에 5000명 모였다… 경상국립대도 대법원장 탄핵 규탄 - 조선일보</title><link>https://news.google.com/rss/articles/CBMihgFBVV95cUxNbVJZZjM2VHZYRXc4YXZtbWFaT0dJaE4zWk5xSTBBMFhQemhFZGpBOWJVeGVDR0NzMVNvbnFSUm9DU2NiWXNSRW9aWHlKb0VTamtUaEZKSXhQOGFreHB0emNkZC1pVHh6M251VUdJa3I5TG8yUFl4WXcyQ0F2ZzJkV1FzNWtfQQ?oc=5</link><guid isPermaLink="false">CBMihgFBVV95cUxNbVJZZjM2VHZYRXc4YXZtbWFaT0dJaE4zWk5xSTBBMFhQemhFZGpBOWJVeGVDR0NzMVNvbnFSUm9DU2NiWXNSRW9aWHlKb0VTamtUaEZKSXhQOGFreHB0emNkZC1pVHh6M251VUdJa3I5TG8yUFl4WXcyQ0F2ZzJkV1FzNWtfQQ</guid><pubDate>Wed, 30 Dec 2026 23:18:00 GMT</pubDate><description>&lt;ol&gt;&lt;li&gt;&lt;a href="https://news.google.com/rss/articles/CBMihgFBVV95cUxNbVJZZjM2VHZYRXc4YXZtbWFaT0dJaE4zWk5xSTBBMFhQemhFZGpBOWJVeGVDR0NzMVNvbnFSUm9DU2NiWXNSRW9aWHlKb0VTamtUaEZKSXhQOGFreHB0emNkZC1pVHh6M251VUdJa3I5TG8yUFl4WXcyQ0F2ZzJkV1FzNWtfQQ?oc=5" target="_blank"&gt;한파 속 10시간 만에 5000명 모였다… 경상국립대도 대법원장 탄핵 규탄&lt;/a&gt;&amp;nbsp;&amp;nbsp;&lt;font color="#6f6f6f"&gt;조선일보&lt;/font&gt;&lt;/li&gt;&lt;li&gt;&lt;a href="https://news.google.com/rss/articles/CBMieEFVX3lxTE41M0R4QVVWRHpyaTNaT1lTM3dFekJLWERpajJLS1JmMXoyc2FkWGVSbU1YSmdCTlNkV0wxNHdfdm5NVkxxSXB0MVptdkRWM0NGNkpvWk9DbENBWHlfXzF1RUpqc3JqSDZCcEZVWEdJOXFPNExmNjJKddIBeEFVX3lxTFBxWVQ4QnZlSWo5N0FiT002cEdmV0hiS2ZtVGZjWHg2bXN2Y3JUcWlTN2FvcW5kSE1SQm
+=== https://www.yna.co.kr/rss/news.xml
+
+[200]
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"  xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:sy="http://purl.org/rss/1.0/modules/syndication/">
+	<channel>
+		<title><![CDATA[연합뉴스 최신기사]]></title>
+		<link>https://www.yna.co.kr/news</link>
+		<atom:link href="https://www.yna.co.kr/rss/news.xml" rel="self" type="application/rss+xml" />
+		<description><![CDATA[연합뉴스 실시간 최신뉴스입니다]]></description>
+		<language>ko-KR</language>
+		<copyright><![CDATA[저작권자(c) 연합뉴스, 무단 전재-재배포, AI 학습 및 활용 금지]]></copyright>
+		<sy:updatePeriod>hourly</sy:updatePeriod>
+		<sy:updateFrequency>1</sy:updateFrequency>
+		<lastBuildDate>Thu, 31 Dec 2026 17:37:01 +0900</lastBuildDate>
+		<pubDate>Thu, 31 Dec 2026 17:37:01 +0900</pubDate>
+		<item>
+			<title><![CDATA[새해 첫날 '영하 16도' 매서운 한파…해돋이 구름 사이로]]></title>
+			<link>https://www.yna.co.kr/view/AKR20261231142300530</link>
+			<guid isPermaLink="true">https://www.yna.co.kr/view/AKR20261231142300530</guid>
+			<pubDate>Thu, 31 Dec 2026 17:37:01 +0900</pubDate>
+			<dc:creator>옥성구</dc:creator>
+			<description><![CDATA[(서울=연합뉴스) 옥성구 기자 = 정미년(丁未年) 새해 첫날이자 금요일인 1일은 아침 최저 기온이 영하 16도까지 떨어지고 강풍에 체감온도는 영...]]></description>
+			<media:content url="https://img.yna.co.kr/photo/yna/YH/2026/12/27/PYH2026122702350006200_P2.jpg" type="image/jpeg">
+			</media:content>
+			<media:content url="https://img.yna.co.kr/photo/yna/YH/2026/12/31/PYH2026123108480001300_P2.jpg" type="image/jpeg">
+			</media:content>
+			<media:content url="https://img.yna.co.kr/photo/yna/YH/2026/12/31/PYH2026123110630006200_P2.jpg" type="image/jpeg">
+			</media:content>
+		</item>
+		<item>
+			<title><![CDATA[서울 서부공소청, 연대 편입시험 'AI 부정행위자' 영장 불청구]]></title>
+			<link>https://www.yna.co.kr/view/AKR20261231143800004</link>
+			<guid isPermaLink="true">https://www.yna.co.kr/view/AKR20261231143800004</guid>
+			<pubDate>Thu, 31 Dec 2026 17:36:16 +0900</pubDate>
+			<dc:creator>김동한</dc:creator>
+			<description><![CDATA[(서울=연합뉴스) 김동한 기자 = 공소청이 연세대 편입학 시험에서 인공지능(AI)을 이용해 부정행위를 한 혐의를 받는
+=== https://www.korea.kr/rss/policy.xml
+
+[404]
+﻿<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/ TR/html4/loose.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>정책브리핑</title>
+
+<style type="text/css">
+<!--
+img {border:none;}
+body,div,ol,ul,li,dl,dt,dd,p {margin:0;padding:0;font:12px Dotum;}
+
+.error-logo{width:515px; text-align:left; padding-top:150px;}
+.error_bgt{background:url('http://www.korea.kr/newsWeb/images/common/bg_error_t.gif') no-repeat top; width:515px;height:20px;}
+.error{background:url('http://www.korea.kr/newsWeb/images/common/bg_error_b.gif') repeat-y left bottom; width:515px;overflow:hidden;padding:25px 0 20px 0;text-align:left;}
+.error dl {margin:0 37px 0 35px;}
+.error dl dt{padding:0 0 20px 0; border-bottom:dashed 1px #ddd;width:450px;font-size:16px; color:#376fa1; font-weight:bold;line-height:22px;}
+.error dl dd{padding-top:20px;color:#555;line-height:20px;width:450px;}
+.error p{margin:15px; 3px 0 3px;text-align:center;}
+.error-copy{line-height:18px; color:#8d8d8d;font:11px 돋움,Dotum,AppleGothic; letter-spacing:-0.2pt; padding-top:15px;}
+}
+-->
+</style>
+<script type="text/javascript">
+	window.location.href="http://www.korea.kr/error.do";
+</script>
+</head>
+	<body>
+	</body>
+</html>
+	
+=== https://news.sbs.co.kr/news/headlineRssFeed.do?plink=RSSREADER
+
+[200]
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/"  xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:georss="http://www.georss.org/georss">
+<channel>
+	
+	<title>메인 헤드라인 편성 - SBS 뉴스</title>
+	<link>	
+		
+			
+			
+				https://news.sbs.co.kr
+			
+		
+	</link>
+	<description>대한민국 뉴스의 기준, 중심을 지키는 저널리즘 SBS 뉴스 - 시청자의 눈높이에 맞는, 더욱 품격 있는 뉴스를 제공합니다.</description>
+	<webMaster>newsservice@sbs.co.kr(SBSi 뉴스서비스)</webMaster>
+	<language>ko-KR</language>
+	<lastBuildDate>Thu, 31 Dec 2026 17:40:31 +0900</lastBuildDate>
+	<atom:link href="https://news.sbs.co.kr/news/headlineRssFeed.do?plink=RSSREADER" rel="self" type="application/rss+xml" />
+	<image>
+		<url>https://img.sbs.co.kr/news/logo/ios-1024x1024.png</url>
+		<title>메인 헤드라인 편성 - SBS 뉴스</title>
+		<link>
+			
+				
+				
+					https://news.sbs.co.kr
+				
+			
+		</link>
+	</image>
+	
+	
+		<item>
+			
+			
+			<title><![CDATA['탄핵 규탄' 총학 대표들 "또 외면하면 1월 8일 2차 총궐기"]]></title>
+			
+			
+			
+				
+				
+				
+				
+				
+					<link><![CDATA[https://news.sbs.co.kr/news/endPage.do?news_id=N1008918463&plink=RSSLINK&cooper=RSSREADER]]></link>
+				
+			
+			
+			
+				
+				
+				
+				
+					<guid isPermaLink="true">https://news.sbs.co.kr/news/endPage.do?news_id=N1008918463</guid>
+				
+			
+			
+			
+			
+			
+			
+			
+				
+				
+					<pubDate>Thu, 31 Dec 2026 17:37:00 +0900</pubDate>
+				
+			
+			
+				
+					
+					
+						
+						<author><![CDATA[young12(이기영 에디터)]]></author>
+					
+				
+			
+			
+			<description><![CDATA[&#9650; 전국 대학 총학생회 연대체인 &#39;민주헌정질서 수호를 위한 전국 대학 총학생회 공동행동&#39; 관계자들이 31일 서울 동대문…]]></description>
+			
+			
+			
+			
+				<category domain="https://news.sbs.co.kr/news/newsSection.do?sectionType=03"><![CDATA[사회]]></category>
+				
+				
+				<category domain="https://news.sbs.co.kr/"><![CDATA[SBS 뉴스]]></category>
+				<category><![CDATA[일반기사]]></category>
+				
+				
+				
+								
+				
+					
+						<category domain="https://news.sbs.co.kr/news/keywordList.do?keyword=%EC%A1%B0%ED%9D%AC%EB%8C%80"><![
+=== https://www.khan.co.kr/rss/rssdata/total_news.xml
+
+[200]
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0">
+  <channel>
+    <title>경향신문:전체기사</title>
+    <link>https://www.khan.co.kr</link>
+    <description>경향신문 RSS 서비스 | 전체기사</description>
+    <lastBuildDate>Thu, 31 Dec 2026 17:40:01 +0900</lastBuildDate>
+    <copyright>Copyright (C)1996 Kyunghyang Shinmun, All right reserved.</copyright>
+    <webMaster>webmaster@khan.co.kr (경향신문)</webMaster>
+    <language>ko</language>
+    <item>
+      <title><![CDATA[오늘의 부고-배우 박철민씨 모친상 외]]></title>
+      <link>https://www.khan.co.kr/article/202612311738001/?utm_source=khan_rss&amp;utm_medium=rss&amp;utm_campaign=total_news</link>
+      <guid>https://www.khan.co.kr/article/202612311738001</guid>
+      <description><![CDATA[■유정숙씨 별세, 박철민씨(배우) 모친상=12월30일 서울아산병원. 발인 2일 (02)3010-2000■최갑분씨 별세, 구본국 KBS 저널리즘책무팀 기자 모친상=12월31일 서울중앙보훈병원. 발인 2일 (02)2225-1004■이재근씨 별세, 종태 시사IN 기자·준승 경복초교 오케스트라 지휘자 부친상=12월30일 대구 파티마병원. 발인 2일 (053)958···]]></description>
+      <dc:date>2026-12-31T17:38:00+09:00</dc:date>
+      <category><![CDATA[부고]]></category>
+    </item>
+    <item>
+      <dc:creator><![CDATA[최서은 기자]]></dc:creator>
+      <title><![CDATA[이 대통령에 ‘대법원장 탄핵’ 입장 요구한 총학 연합…민주당엔 “4~5일까지 개선 없으면 8일 총궐기”]]></title>
+      <link>https://www.khan.co.kr/article/202612311735001/?utm_source=khan_rss&amp;utm_medium=rss&amp;utm_campaign=total_news</link>
+      <guid>https://www.khan.co.kr/article/202612311735001</guid>
+      <description><![CDATA[전국 대학 총학생회 연대체인 민주헌정질서 수호를 위한 전국 대학 총학생회 공동행동 소속 학생들이 31일 서울 동대문구 한국외국어대학교에서 향후 대응방안에 대한 회의 결과를 발표하고 있다. 한수빈 기자조희대 대법원장 탄핵소추에 반발해 집단행동을 주도하고 있는 대학생들이 “탄핵소추를 철회하지 않으면 1월8일 여의도에서 2차 총궐기를 진행하겠다”고 밝혔다. 이재···]]></description>
+      <dc:date>2026-12-31T17:35:00+09:00</dc:date>
+      <category><![CDATA[사회 일반]]></category>
+    </item>
+    <
+=== https://rss.donga.com/total.xml
+
+[200]
+<?xml version="1.0" encoding="utf-8" ?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:y="http://www.yahoo.com/y-namespace" xmlns:fn="http://www.w3.org/2004/10/xpath-functions" xmlns:atom="http://www.w3.org/2005/Atom" ><channel><title>동아일보 | 전체 뉴스</title><copyright>Copyright donga.com</copyright><link>https://www.donga.com/</link><description>동아닷컴 RSS 서비스</description><language>ko</language><pubDate>Thu, 31 Dec 2026 17:40:33 +0900</pubDate><lastBuildDate>Thu, 31 Dec 2026 17:40:33 +0900</lastBuildDate><generator>https://www.donga.com/</generator><webMaster>newsroom@donga.com</webMaster><image><title>동아일보 | 전체 뉴스</title><url>https://image.donga.com/img_logo.png</url><link>https://www.donga.com</link><description>동아닷컴 RSS 서비스</description></image><item>
+<title><![CDATA[구조 대상자 순찰차로 치어 숨지게 한 20대 여경 송치]]></title>
+<copyright><![CDATA[1]]></copyright>
+<link><![CDATA[https://www.donga.com/news/Society/article/all/20261231/135299844/2]]></link>
+<pubDate>Thu, 31 Dec 2026 17:34:00 +0900</pubDate>
+<description><![CDATA[<img src='https://dimg.donga.com/wps/NEWS/IMAGE/2026/12/31/135299842.3.jpg' align='left' vspace='10' hspace='10'>구조 대상자인 60대 여성을 순찰차로 치어 숨지게 한 혐의를 받는 20대 여경이 공소청에 넘겨졌다.인천 서부경찰서는 교통사고처리 특례법 위반(치사) 혐의로 미추홀경찰서 관할 지구대 소속 20대 여성 순경을 인천지방공소청에 불구속 송치했다고 31일 밝혔다. 이 순경은 올 7월 3일 0시 45분경 미추홀구 숭의동의 한 이면도로에 누워 있던 60대 여성을 순찰차로 역과해 숨지게 한 혐의를 받는다.당시 순경은 “도로에 사람이 쓰러져 있다”는 행인의 신고를 받고 순찰차를 타고 출동하는 과정에서 사고를 낸 것으로 파악됐다. 그는 경찰 조사에서 도로에 누워 있는 여성을 보지 못했다는 취지로 진술했다. 사고 지점은 어두운 골목길로 순찰차가 좌회전해 진입한 직후 사고가 발생한 것으로 조사됐다.경찰은 국립과학수사연구원의 시신 부검 결과와 한국도로교통공단의 현장 실사 분석 결과 등을 토대로 이 순경에게 혐의가 인정된다고 판단했다.]]></description>
+<media:content type="image/jpg" url="https://dimg.donga.com/wps/
+=== https://trends.google.com/trending/rss?geo=KR
+
+[200]
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:ht="https://trends.google.com/trending/rss" version="2.0">
+	<channel>
+		<title>Daily Search Trends</title>
+		<description>Recent searches</description>
+		<link>https://trends.google.com/trending/rss?geo=KR</link>
+		<atom:link href="https://trends.google.com/trending/rss?geo=KR" rel="self" type="application/rss+xml"/>
+		<item>
+			<title>항공기</title>
+			<ht:approx_traffic>200+</ht:approx_traffic>
+			<description/>
+			<link>https://trends.google.com/trending/rss?geo=KR</link>
+			<pubDate>Wed, 30 Dec 2026 23:20:00 -0800</pubDate>
+			<ht:picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcReCRUHmSgyi3UcLQairuWftAMS_bYPQRfDvJyKCDrmUWokyxtcA5FL1vtIDGg</ht:picture>
+			<ht:picture_source>연합뉴스</ht:picture_source>
+			<ht:news_item>
+				<ht:news_item_title>제주항공, 김포공항에 격납고 확보…정비 역량 강화</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.yna.co.kr/view/AKR20261230151600003</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcReCRUHmSgyi3UcLQairuWftAMS_bYPQRfDvJyKCDrmUWokyxtcA5FL1vtIDGg</ht:news_item_picture>
+				<ht:news_item_source>연합뉴스</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>제주항공, 국내 LCC 최초 격납고 확보…안정적 정비 체계 구축</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.news1.kr/industry/general-industry/6403557</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcSAal4vqdlaId60JJ-zqBYoF1ViXmCcKvReOSO3wGz2iRmQWN8ynVTuEr0dUQc</ht:news_item_picture>
+				<ht:news_item_source>뉴스1</ht:news_item_source>
+			</ht:news_item>
+			<ht:news_item>
+				<ht:news_item_title>제주항공, 김포공항 격납고 임차…&quot;정비·운항안정성 확보&quot;</ht:news_item_title>
+				<ht:news_item_snippet/>
+				<ht:news_item_url>https://www.newsis.com/view/NISX20261230_0003929969</ht:news_item_url>
+				<ht:news_item_picture>https://encrypted-tbn1.gstatic.com/images?q=tbn:ANd9GcTCyj0zATBzD98-os1-FeCMfO7hv-dwGgrgumpMDR1vntFTap7msb00lD8hyGw</ht:news_item_picture>
+				<ht:news_item_source>뉴시스</ht:news_item_source>
+			</ht:news_item>
+		</item>
+		<item>
+			<title>골든스테이트 워리어스 대 휴스턴 로키츠</title>
+			<ht:approx_traffic>500+</ht:approx_traffic>
+
+=== https://www.weather.go.kr/w/rss/dfs/hr1-forecast.do?zone=1100000000
+
+[200]
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+<channel>
+<title>기상청 1시간단위 동네예보 웹서비스 - 서울특별시</title>
+<link>https://www.weather.go.kr/w/index.do</link>
+<description>동네예보 웹서비스</description>
+<language>ko</language>
+<generator>동네예보</generator>
+<pubDate>2026년 12월 31일 (목)요일 17:00</pubDate>
+	<item>
+	<author>기상청</author>
+	<category>서울특별시</category>
+	<title>1시간단위 동네예보(도표) : 서울특별시 [X=61,Y=125]</title>
+	<link>https://www.weather.go.kr/w/weather/forecast/short-term.do#dong/1100000000</link>
+	<guid>https://www.weather.go.kr/w/weather/forecast/short-term.do#dong/1100000000</guid>
+	<description>
+		<header>
+			<tm>202612311700</tm>
+			<ts>5</ts>
+			<x>61</x>
+			<y>125</y>
+		</header>
+		<body>
+			<data seq="0">
+<hour>19</hour>
+<day>0</day>
+<temp>-1.0</temp>
+<tmx>-999.0</tmx>
+<tmn>-999.0</tmn>
+<sky>4</sky>
+<pty>0</pty>
+<wfKor>흐림</wfKor>
+<wfEn>Cloudy</wfEn>
+<pcp>0.0</pcp>
+<sno>0.0</sno>
+<pop>30</pop>
+<ws>3.8000000000000003</ws>
+<wd>7</wd>
+<wdKor>북서</wdKor>
+<wdEn>NW</wdEn>
+<reh>75</reh>
+			</data>
+			<data seq="1">
+<hour>20</hour>
+<day>0</day>
+<temp>-2.0</temp>
+<tmx>-999.0</tmx>
+<tmn>-999.0</tmn>
+<sky>4</sky>
+<pty>0</pty>
+<wfKor>흐림</wfKor>
+<wfEn>Cloudy</wfEn>
+<pcp>0.0</pcp>
+<sno>0.0</sno>
+<pop>30</pop>
+<ws>4.2</ws>
+<wd>7</wd>
+<wdKor>북서</wdKor>
+<wdEn>NW</wdEn>
+<reh>65</reh>
+			</data>
+			<data seq="2">
+<hour>21</hour>
+<day>0</day>
+<temp>-4.0</temp>
+<tmx>-999.0</tmx>
+<tmn>-999.0</tmn>
+<sky>4</sky>
+<pty>0</pty>
+<wfKor>흐림</wfKor>
+<wfEn>Cloudy</wfEn>
+<pcp>0.0</pcp>
+<sno>0.0</sno>
+<pop>30</pop>
+<ws>4.6000000000000005</ws>
+<wd>7</wd>
+<wdKor>북서</wdKor>
+<wdEn>NW</wdEn>
+<reh>60</reh>
+			</data>
+			<data seq="3">
+<hour>22</hour>
+<day>0</day>
+<temp>-5.0</temp>
+<tmx>-999.0</tmx>
+<tmn>-999.0</tmn>
+<sky>3</sky>
+<pty>0</pty>
+<wfKor>구름 많음</wfKor>
+<wfEn>Mostly Cloudy</wfEn>
+<pcp>0.0</pcp>
+<sno>0.0</sno>
+<pop>20</pop>
+<ws>4.9</ws>
+<wd>7</wd>
+<wdKor>북서</wdKor>
+<wdEn>NW</wdEn>
+<reh>60</reh>
+			</data>
+			<data seq="4">
+<hour>23</hour>
+<day>0</day>
+<temp>-6.0</temp>
+<tmx>-999.0</tmx>
+<tmn>-999.0</tmn>
+<sky>4</sky>
+<pty>0</pty>
+<wfKor>흐림</wfKor>
+<wfEn>Cloudy</wfEn>
+<pcp>0.0</pcp>
+<sno>0.0</sno>
+<pop>30</pop>
+<ws>5.1000000000000005</ws>
+<wd>7</wd>
+<wdKor>북서</wdKor>
+<wdEn>NW</wdEn>
+<reh>55</reh>
+			</data>
+			<data seq="5">
+<hour>24</hour>
+<day>0</day>
+<temp>-7.0</temp>
+<tmx>-999.0</tmx>
+<tmn>-999.0</tmn>
+<sky>4</sky>
+<pty>0</
+=== https://api.open-meteo.com/v1/forecast?latitude=39.02&longitude=125.75&models=kma_seamless&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_sum&current=temperature_2m&timezone=Asia/Seoul&forecast_days=3
+
+[200]
+{"latitude":39.02231,"longitude":125.755615,"generationtime_ms":0.12505054473876953,"utc_offset_seconds":32400,"timezone":"Asia/Seoul","timezone_abbreviation":"GMT+9","elevation":32.0,"current_units":{"time":"iso8601","interval":"seconds","temperature_2m":"°C"},"current":{"time":"2026-12-31T17:30","interval":900,"temperature_2m":null},"daily_units":{"time":"iso8601","temperature_2m_max":"°C","temperature_2m_min":"°C","weather_code":"wmo code","precipitation_sum":"mm"},"daily":{"time":["2026-12-31","2027-01-01","2027-01-02"],"temperature_2m_max":[null,null,null],"temperature_2m_min":[null,null,null],"weather_code":[null,null,null],"precipitation_sum":[null,null,null]}}
