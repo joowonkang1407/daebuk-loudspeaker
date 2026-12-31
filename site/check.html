@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><meta name="robots" content="noindex"><title>영상 점검</title>
+<body style="font:14px/1.5 sans-serif"><h1 style="font-size:18px">노래 영상이 이 기기에서 재생되는지 점검</h1><p id="s">준비 중</p><pre id="bad" style="white-space:pre-wrap"></pre><div id="p" style="display:grid;grid-template-columns:repeat(4,240px);gap:4px"></div>
+<script src="https://www.youtube.com/iframe_api"></script><script>
+const only = new URLSearchParams(location.search).get('k');
+fetch('data/songs.json').then(r => r.json()).then(S => {
+  const Q = []; S.forEach(s => s.v.forEach((v, i) => (!only || only.split(',').includes(s.k)) && Q.push({ k: s.k, i, id: v[0], d: v[1] }))); const N = Q.length; let done = 0, ok = 0; const bad = [];
+  const show = () => { s.textContent = done === N ? `끝 ${ok}/${N}` : `${done}/${N}`; document.getElementById('bad').textContent = bad.join('\n'); };
+  const s = document.getElementById('s');
+  function start() { for (let n = 0; n < 8; n++) { const e = document.createElement('div'); e.id = 'p' + n; document.getElementById('p').append(e); let cur = null, to;
+    const next = pl => { clearTimeout(to); cur = Q.shift(); if (!cur) return; pl.mute(); pl.loadVideoById(cur.id); to = setTimeout(() => fin(pl, '시간초과 ' + pl.getPlayerState()), 12000); };
+    const fin = (pl, err) => { if (!cur) return; done++; if (err) bad.push(`${cur.k} ${cur.i} ${cur.id} ${err}`); else { ok++; const d = pl.getDuration(); if (Math.abs(d - cur.d) > 2) bad.push(`${cur.k} ${cur.i} ${cur.id} 길이 ${cur.d}→${d.toFixed(1)}`); } cur = null; show(); next(pl); };
+    new YT.Player('p' + n, { width: 240, height: 200, playerVars: { playsinline: 1, origin: location.origin }, events: { onReady: e => next(e.target), onStateChange: e => { if (e.data === 1 && cur && e.target.getDuration() > 0) fin(e.target); }, onError: e => fin(e.target, '오류 ' + e.data) } }); } }
+  window.YT && YT.Player ? start() : window.onYouTubeIframeAPIReady = start;
+});
+</script></body></html>
