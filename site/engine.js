@@ -50,7 +50,7 @@
     const h = holiday(d), s = season(d), w = {};
     if (h) {
       const n = songs.filter(x => x.g.includes(h)).length;
-      w[h] = Math.min(.62, .12 + n * .042); if (/seollal|chuseok|daeboreum|dano|newyear/.test(h)) w[h] = Math.max(.5, w[h]); const r = 1 - w[h]; w[s] = r * .55; w.pyongyang = r * .28; w.real = r * .17;
+      w[h] = Math.min(.62, .12 + n * .042); if (/seollal|chuseok|daeboreum|dano|newyear/.test(h)) w[h] = Math.max(/daeboreum|dano/.test(h) ? .62 : .54, w[h]); const r = 1 - w[h]; w[s] = r * .55; w.pyongyang = r * .28; w.real = r * .17;
     } else { w[s] = .6; w.pyongyang = .24; w.real = .16; }
     if (lean === 'halla') { const k = h || s; w.pyongyang += w[k] * .4; w[k] *= .6; }
     if (lean === 'folk') { for (const k in w) w[k] *= .5; w.folk = .5; }
@@ -131,12 +131,12 @@
     const play = (s, g) => { used.add(base(s.k)); clip('s_' + s.k); songItem(s, g); n++; if (attached) { clip('attached', { attached: true }); attached = 0; } else if (n % 4 === 0 && end - t > 900) clip('id' + (1 + (r() * 4 | 0))); };
     while (end - t > 780 && j < to) { const x = nom[j++]; if (!used.has(base(x.s.k))) play(x.s, x.g); }
     // 남은 시간에 꼭 맞는 1~4곡 고르기. 앞뒤 구간과 겹치지 않도록 구간 번호로 곡을 셋으로 나눠 쓴다
-    const w = weights(d, D.songs, p.lean), pr = holiday(d) || season(d), near = new Set(nom.slice(Math.max(0, at - 14), to + 9).map(x => base(x.s.k)));
+    const w = weights(d, D.songs, p.lean), pr = holiday(d) || season(d), near = new Set(nom.slice(Math.max(0, at - 16), to + 13).map(x => base(x.s.k)));
     if (p.n) for (const s of shuffle(D.songs, rng(d + 'm' + i))) { if (end - t <= 780) break; const g = Object.keys(w).find(q => s.g.includes(q)); if (g && !used.has(base(s.k)) && !near.has(base(s.k)) && hash(d + base(s.k)) % 3 === i % 3 && C['s_' + s.k]) play(s, g); }
     const left = () => end - t - attached;
     if (left() > 60 && !/open|close/.test(p.kind)) {
       for (const x of nom.slice(j, to)) near.delete(base(x.s.k));
-      const none = new Set(), close = new Set(nom.slice(Math.max(0, at - 7), to + 4).map(x => base(x.s.k))); for (const x of nom.slice(j, to)) close.delete(base(x.s.k));
+      const none = new Set(), close = new Set(nom.slice(Math.max(0, at - 9), to + 9).map(x => base(x.s.k))); for (const x of nom.slice(j, to)) close.delete(base(x.s.k));
       const L = left(), seen = new Set(), pool = [];
       const addAll = strict => { for (const s of shuffle(D.songs, rng(d + 'f' + i))) { const k = base(s.k), g = s.g.includes(pr) ? pr : Object.keys(w).find(q => s.g.includes(q)); if (!g || seen.has(k) || used.has(k) || !C['s_' + s.k]) continue; if ((strict === 2 ? close : strict ? near : none).has(k) || strict > 1 && hash(d + k) % 3 !== i % 3) continue; seen.add(k); pool.push({ s, g, n: need(s), w: w[g] }); } };
       let best = null;

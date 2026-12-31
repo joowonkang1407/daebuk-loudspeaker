@@ -30,8 +30,8 @@ frontier='xazWsDsYkf4 UOp7yuJIkDQ',aegukga='RYdiUbuerbE sQV9CfkDeHI').items()}
 # 실제 브라우저에서 외부 재생이 막힌 것으로 확인된 영상 (자동 생성 음원)
 BLOCK=set('''cynDpn8iQjk LCbv476BgaQ 5DScL0Atx0I h-zJCGUbZoc ekWoC_MgMtM 99gaqvCDWIg kOBoQe-aJuc TTZvrQbRQtU he2C4lx63M0 fidWxvVosZM -Jsxfh_a-wY jYNqF3pa1Jw CDAGPkyEgiI _HsRbUaVw5c cq5SsjeoWXA fgvphH7z1qw
 l3ikD_C1Khg vUOXl5bgK7I llY4UtFtrgM VU3MlmwqpDc fMmgz5RS0RE ZDoH5dQ58ps k86b7E8ZVZ0 w4XQji28p6M DDPKCyvDljA x5EC1TVrr3g wGT15EJKlnY K4gAZmebYzI AqwyuF0Rp8k aROtaEiIQHY h0b4nw7NDhA EAUBvMLTtco -kpve_FSzc4
-gE4NnpDqr88 BXC3iiK1r9c l_2pu6P7MB4 QrqYvbdAYcE IJRo4GJqTfE cG1RKge8Sg8 We9VjWLckpc 5EN4dZUAlhk tYp6k1BwEQ8 WAxmKU8o4hA -vRiU9DQP84 NNdaF4snjUM Td6Au02Pt5o D9HqIwLfPzo 9P9OuEBFzn4 MNDrn2beY0Q w14rSMl35ro qWqKrwpw2kY UOp7yuJIkDQ'''.split())
-PICK['olle']=['HLziUdLfxHc','LIs6iSm9-Xo']; PICK['gohyangyeok']=['IcoRhvm1xbM','Qm5Lw2I3pI0']; PICK['meonameon']=['TkrHOCRFnp0','U-i94B6JA2Y']; PICK['bonnae']=['KHqjqDZfEAE','N1IGwjciWyU']; PICK['gohyangbom']=['x3_953Ky74U','n-bbKl2LsPk']
+gE4NnpDqr88 BXC3iiK1r9c l_2pu6P7MB4 QrqYvbdAYcE IJRo4GJqTfE cG1RKge8Sg8 We9VjWLckpc 5EN4dZUAlhk tYp6k1BwEQ8 WAxmKU8o4hA -vRiU9DQP84 NNdaF4snjUM Td6Au02Pt5o D9HqIwLfPzo 9P9OuEBFzn4 MNDrn2beY0Q w14rSMl35ro qWqKrwpw2kY UOp7yuJIkDQ XUzpX41c9Uo'''.split())
+PICK['olle']=['HLziUdLfxHc','LIs6iSm9-Xo']; PICK['gohyangyeok']=['IcoRhvm1xbM','Qm5Lw2I3pI0']; PICK['meonameon']=['U-i94B6JA2Y','TkrHOCRFnp0']; PICK['bonnae']=['KHqjqDZfEAE','N1IGwjciWyU']; PICK['gohyangbom']=['x3_953Ky74U','n-bbKl2LsPk']
 PICK.update(miro=['edgeLYKd9gA','BVWzd661qu0'],bumo=['ghl7iQyBmX8','gceayCOHkfU'],xmasnikka=['JkRKxxLiDNI','7rl5ivVxgCs'],bingsu=['SWcZJ7_wn3U','atgg7HI_x_M'],badawangja=['2rqAdWXmerc','ehrbOi8b4c4'],maeum=['Ry2Grm4p70o','oI7kHcH92qg'],arirang=['hKFxLkcqEpI','ngXHTQVKEic'])
 import re
 def spare(k,have):
